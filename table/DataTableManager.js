@@ -389,6 +389,21 @@ export class DataTableManager {
 		}
 	}
 
+	/**
+	 * Recalculates the column widths of every visible DataTable when a Bootstrap tab is shown.
+	 * DataTables computes column widths while the table is rendered; a table placed in a hidden tab
+	 * gets wrong widths, so the adjustment must happen once the tab becomes visible.
+	 *
+	 * @param {jQuery} div The container holding the Bootstrap tab links (a[data-bs-toggle="tab"])
+	 * @see https://datatables.net/reference/api/columns().adjust() DataTables columns().adjust()
+	 * @see https://getbootstrap.com/docs/5.3/components/navs-tabs/#events Bootstrap tab events
+	 */
+	static adjustColumnsOnTabShown(div) {
+		div.find('a[data-bs-toggle="tab"]').on('shown.bs.tab', () => {
+			$.fn.dataTable.tables({visible: true, api: true}).columns.adjust();
+		});
+	}
+
 	static filterRows(table, callback) {
 		if (!DataTable.isDataTable(table)) {
 			return;

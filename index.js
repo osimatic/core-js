@@ -93,6 +93,7 @@ export { FlashMessage } from './widgets/FlashMessage.js';
 export { CountDown } from './widgets/CountDown.js';
 export { ListBox } from './widgets/ListBox.js';
 export { Modal } from './widgets/Modal.js';
+export { Slider } from './widgets/Slider.js';
 
 export { sleep, refresh } from './utils/util.js';
 export { chr, ord, trim, empty } from './utils/php.min.js';

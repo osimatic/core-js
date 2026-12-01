@@ -1,6 +1,6 @@
 {
   "name": "@osimatic/core-js",
-  "version": "2.0.5",
+  "version": "2.0.7",
   "type": "module",
   "main": "index.js",
   "sideEffects": [
