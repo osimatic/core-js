@@ -93,6 +93,11 @@ export class DateTime {
 		return new Date(Date.UTC(year, month, 0)).getDate();
 	}
 
+	static getDaysOfMonth(jsDate) {
+		const nbDays = this.getNbDaysInMonth(this.getYear(jsDate), this.getMonth(jsDate));
+		return Array.from({length: nbDays}, (_, index) => this.addDays(this.getFirstDayOfMonth(jsDate), index));
+	}
+
 	static getMonthNameByMonth(month, locale=Locale.getDefault(), isShort=false) {
 		let d = new Date();
 		d.setDate(1);

@@ -61,15 +61,20 @@ export class UrlAndQueryString {
 	}
 
 	static setParam(queryString, name, value) {
-		// this solution does not work with arrays
-		//let params = new URLSearchParams(queryString);
-		//params.set(name, value);
-		//return params.toString();
-
 		let params = UrlAndQueryString.parseQuery(queryString);
-		//console.log(params);
 		params[name] = value;
-		return new URLSearchParams(params).toString().replace(/\+/g, '%20');
+
+		// Arrays are written as name[]=x&name[]=y (URLSearchParams would join them with commas)
+		const searchParams = new URLSearchParams();
+		Object.entries(params).forEach(([key, paramValue]) => {
+			if (Array.isArray(paramValue)) {
+				paramValue.forEach(item => searchParams.append(key + '[]', item));
+			}
+			else {
+				searchParams.append(key, paramValue);
+			}
+		});
+		return searchParams.toString().replace(/\+/g, '%20');
 	}
 
 	static setParamOfUrl(name, value, url) {

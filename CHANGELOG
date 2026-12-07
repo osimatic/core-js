@@ -81,3 +81,6 @@ PostalAddress.setAutocomplete(input, onChange(formatted_address)) -> PostalAddre
 new OpenStreetMap(id) -> new OpenStreetMap(element)
 OpenStreetMap.centerOnFrance -> OpenStreetMap.centerMapOnCountry('FR')
 const flagsPath = 'xxx'; -> Country.setFlagsPath('xxx');
+
+2.0.7 :
+UrlAndQueryString.setParam(queryString, name, value) : un tableau est désormais écrit en name[]=x&name[]=y (avant : name=x,y, ce qui cassait la relecture de l’URL)

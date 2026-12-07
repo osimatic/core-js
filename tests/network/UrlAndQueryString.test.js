@@ -245,6 +245,37 @@ describe('UrlAndQueryString', () => {
 			expect(result).not.toContain('é');
 			expect(result).toContain('q=caf');
 		});
+
+		test('should write an array value as repeated name[] parameters', () => {
+			const result = UrlAndQueryString.setParam('', 'ids', ['a', 'b']);
+			expect(result).toBe('ids%5B%5D=a&ids%5B%5D=b');
+			expect(result).not.toContain('%2C');
+		});
+
+		test('should round-trip an array value through parseQuery', () => {
+			const result = UrlAndQueryString.setParam('', 'ids', ['26Y656YITXRKZ5D24NAV', '4QHOF2C9B14D1ES8Z31X']);
+			expect(UrlAndQueryString.parseQuery(result)).toEqual({ ids: ['26Y656YITXRKZ5D24NAV', '4QHOF2C9B14D1ES8Z31X'] });
+		});
+
+		test('should keep an existing array when another parameter is set', () => {
+			const result = UrlAndQueryString.setParam('?ids[]=a&ids[]=b', 'start_date', '2026-11-01');
+			expect(result).toBe('ids%5B%5D=a&ids%5B%5D=b&start_date=2026-11-01');
+		});
+
+		test('should replace an existing array', () => {
+			const result = UrlAndQueryString.setParam('?ids[]=a&ids[]=b', 'ids', ['c']);
+			expect(result).toBe('ids%5B%5D=c');
+		});
+
+		test('should remove the parameter when the array is empty', () => {
+			const result = UrlAndQueryString.setParam('?a=1&ids[]=a', 'ids', []);
+			expect(result).toBe('a=1');
+		});
+
+		test('should encode the values of an array', () => {
+			const result = UrlAndQueryString.setParam('', 'q', ['hello world', 'café']);
+			expect(result).toBe('q%5B%5D=hello%20world&q%5B%5D=caf%C3%A9');
+		});
 	});
 
 	describe('setParamOfUrl', () => {
