@@ -1,6 +1,7 @@
 import { Locale } from '../location/Locale.js';
 import { DateTime } from './DateTime.js';
 import { SqlDate } from './SqlDate.js';
+import { toEl } from '../utils/util.js';
 
 /**
  * Calendar displaying several months side by side, with weeks starting on Monday.
@@ -12,13 +13,14 @@ export class MonthCalendar {
 	/**
 	 * Displays the requested months in the container, replacing its content.
 	 * Dates passed to the callbacks are at midnight UTC, like the dates returned by SqlDate.parse.
-	 * @param {HTMLElement} container
+	 * @param {HTMLElement|jQuery} container
 	 * @param {string} startSqlDate date in Y-m-d format of the first displayed month
 	 * @param {number} nbMonths number of displayed months
 	 * @param {{getDayClass?: function(Date): string, getDayTitle?: function(Date): string, legend?: {swatchClass: string, label: string}[]}} options CSS class and tooltip per day, and optional legend items displayed below the months
 	 * @param {string} locale language of the month and day labels
 	 */
 	static render(container, startSqlDate, nbMonths, options = {}, locale = Locale.getDefault()) {
+		container = toEl(container);
 		const startDate = SqlDate.parse(startSqlDate);
 		const months = [];
 		for (let i = 0; i < nbMonths; i++) {
